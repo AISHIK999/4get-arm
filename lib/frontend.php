@@ -1176,7 +1176,7 @@ class frontend{
 						"ddg" => "DuckDuckGo",
 						"yandex" => "Yandex",
 						"brave" => "Brave",
-						//"google" => "Google",
+						"google" => "Google",
 						"google_api" => "Google API",
 						"google_cse" => "Google CSE",
 						"yahoo_japan" => "Yahoo! JAPAN",
