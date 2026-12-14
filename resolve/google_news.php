@@ -40,8 +40,10 @@ class google_news{
 			"Sec-Fetch-User: ?1",
 			"Priority: u=0, i"];
 		
-		// i dont think proxies are necessary here...
 		$this->backend->assign_proxy($curlproc, $proxy, true);
+		
+		// they like to add stupid parameters but only some of the time
+		curl_setopt($curlproc, CURLOPT_FOLLOWLOCATION, true);
 		
 		curl_setopt($curlproc, CURLOPT_ENCODING, ""); // default encoding
 		curl_setopt($curlproc, CURLOPT_HTTPHEADER, $headers);
@@ -95,7 +97,6 @@ class google_news{
 			"Alt-Used: news.google.com",
 			"TE: trailers"];
 		
-		// i dont think proxies are necessary here...
 		$this->backend->assign_proxy($curlproc, $proxy, true);
 		
 		curl_setopt($curlproc, CURLOPT_POST, true);
