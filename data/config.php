@@ -239,5 +239,5 @@ class config{
 	
 	// Scrapers to use the API on
 	const YEP_USE_API = false;
-	const BRAVE_USE_API = true;
+	const BRAVE_USE_API = false;
 }
