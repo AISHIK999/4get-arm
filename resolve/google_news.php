@@ -11,7 +11,7 @@ class google_news{
 		$this->fuckhtml = new fuckhtml();
 	}
 	
-	private function get(/*$proxy, */$url, $get = []){
+	private function get($proxy, $url, $get = []){
 		
 		$curlproc = curl_init();
 		
@@ -41,7 +41,7 @@ class google_news{
 			"Priority: u=0, i"];
 		
 		// i dont think proxies are necessary here...
-		//$this->backend->assign_proxy($curlproc, $proxy);
+		$this->backend->assign_proxy($curlproc, $proxy);
 		
 		curl_setopt($curlproc, CURLOPT_ENCODING, ""); // default encoding
 		curl_setopt($curlproc, CURLOPT_HTTPHEADER, $headers);
@@ -62,7 +62,7 @@ class google_news{
 		return $data;
 	}
 	
-	private function post(/*$proxy, */$url, $get = [], $post = ""){
+	private function post($proxy, $url, $get = [], $post = ""){
 		
 		$curlproc = curl_init();
 		
@@ -96,7 +96,7 @@ class google_news{
 			"TE: trailers"];
 		
 		// i dont think proxies are necessary here...
-		//$this->backend->assign_proxy($curlproc, $proxy);
+		$this->backend->assign_proxy($curlproc, $proxy);
 		
 		curl_setopt($curlproc, CURLOPT_POST, true);
 		curl_setopt($curlproc, CURLOPT_POSTFIELDS, $post);
@@ -132,9 +132,11 @@ class google_news{
 		// first, get the main page parameters
 		// https://news.google.com/rss/articles/CBMinAFBVV95cUxNLUYxZGRkQ1FtYWhMWktmYzhZNEZnaWI4YndleGthWTBpUmdzLWNPS3F0aWhtUWFOa1VoWER6Zk9URmRLTXZBV2JkVGVQZTF3ZDRWdlp5RTBwU2dxQUNQeGJmX3p4aUl2SmhnS0xQSWJVeVpzT0hkaWdldmdPMjBIdFMxVG10OXlGNGxkS3pBdlB3QlE2Nk9DbEhZTTE?oc=5
 		
+		$ip = $this->backend->get_ip();
+		
 		$html =
 			$this->get(
-				//$this->backend->get_ip(),
+				$ip,
 				"https://news.google.com/rss/articles/{$id}",
 				[
 					"oc" => 5,
@@ -213,7 +215,7 @@ class google_news{
 		
 		$html =
 			$this->post(
-				//$this->backend->get_ip(),
+				$ip,
 				"https://news.google.com/_/DotsSplashUi/data/batchexecute",
 				[
 					"rpcids" => "Fbv4je",
