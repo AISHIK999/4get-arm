@@ -41,7 +41,7 @@ class google_news{
 			"Priority: u=0, i"];
 		
 		// i dont think proxies are necessary here...
-		$this->backend->assign_proxy($curlproc, $proxy);
+		$this->backend->assign_proxy($curlproc, $proxy, true);
 		
 		curl_setopt($curlproc, CURLOPT_ENCODING, ""); // default encoding
 		curl_setopt($curlproc, CURLOPT_HTTPHEADER, $headers);
@@ -96,7 +96,7 @@ class google_news{
 			"TE: trailers"];
 		
 		// i dont think proxies are necessary here...
-		$this->backend->assign_proxy($curlproc, $proxy);
+		$this->backend->assign_proxy($curlproc, $proxy, true);
 		
 		curl_setopt($curlproc, CURLOPT_POST, true);
 		curl_setopt($curlproc, CURLOPT_POSTFIELDS, $post);
